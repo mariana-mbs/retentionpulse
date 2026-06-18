@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetentionPulse · Projeto de Inovação YouShop 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --gray-50: #F7F7F5;
+  --gray-100: #EFEFEC;
+  --gray-200: #DDDDD8;
+  --gray-400: #9B9B94;
+  --gray-600: #5C5C57;
+  --accent: #0F6E56;
+  --accent-light: #E1F5EE;
+  --accent-mid: #1D9E75;
+  --warn: #854F0B;
+  --warn-light: #FAEEDA;
+  --danger: #791F1F;
+  --danger-light: #FCEBEB;
+  --info: #0C447C;
+  --info-light: #E6F1FB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--black);
+  letter-spacing: -0.03em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--gray-600);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--black); }
+
+/* SECTIONS */
+section {
+  padding: 120px 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+section.full {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.section-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+hr.section-divider {
+  border: none;
+  border-top: 1px solid var(--gray-100);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* EYEBROW */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+/* HERO */
+#hero {
+  padding: 140px 2rem 120px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 2.5rem;
+  letter-spacing: .02em;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+}
+
+h1 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+
+h1 .accent { color: var(--accent); }
+
+.hero-lead {
+  font-size: 18px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-400);
+}
+
+.hero-meta-item strong {
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--gray-100);
+  border-left: 1px solid var(--gray-100);
+}
+
+.stat-cell {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.stat-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+
+.stat-num.accent { color: var(--accent); }
+
+.stat-label {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.stat-source {
+  display:block;
+  font-size: 10px;
+  color: var(--gray-400);
+  margin-top: .6rem;
+}
+
+/* HEADINGS */
+h2 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: .5rem;
+}
+
+.section-lead {
+  font-size: 16px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 3rem;
+}
+
+/* PAIN CARDS */
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pain-card {
+  background: var(--white);
+  padding: 1.75rem;
+}
+
+.pain-number {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-200);
+  margin-bottom: 1rem;
+  letter-spacing: .05em;
+}
+
+.pain-card h3 { font-size: 16px; margin-bottom: .5rem; }
+
+.pain-card p {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* FEATURE TABLE */
+.feature-table { width: 100%; border-collapse: collapse; }
+
+.feature-table tr { border-bottom: 1px solid var(--gray-100); }
+.feature-table tr:last-child { border-bottom: none; }
+
+.feature-table td {
+  padding: 1.25rem 0;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.feature-name {
+  font-weight: 600;
+  color: var(--black);
+  width: 220px;
+  padding-right: 2rem;
+}
+
+.feature-desc { color: var(--gray-600); line-height: 1.6; }
+
+.weight-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+  width: 120px;
+  text-align: center;
+}
+
+.w-high { background: var(--danger-light); color: var(--danger); }
+.w-mid  { background: var(--warn-light);   color: var(--warn); }
+.w-low  { background: var(--accent-light); color: var(--accent); }
+
+/* SIMULATOR */
+#simulator {
+  background: var(--gray-50);
+  padding: 100px 0;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media(max-width:680px){ .sim-grid { grid-template-columns:1fr; } }
+
+.sim-controls { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.sim-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .5rem;
+}
+
+.sim-field select {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239B9B94' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  transition: border-color .2s;
+}
+
+.sim-field select:focus { outline: none; border-color: var(--accent); }
+
+.score-panel {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 2rem;
+  position: sticky;
+  top: 76px;
+}
+
+.score-label-top {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-400);
+  margin-bottom: .75rem;
+}
+
+.score-value {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 80px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: color .4s;
+}
+
+.score-bar-bg {
+  height: 6px;
+  background: var(--gray-100);
+  border-radius: 3px;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.score-bar-fg {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .5s cubic-bezier(.4,0,.2,1), background .4s;
+}
+
+.score-verdict {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: .375rem;
+}
+
+.score-action {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.score-divider {
+  border: none;
+  border-top: 1px solid var(--gray-100);
+  margin: 1.25rem 0;
+}
+
+.score-breakdown { display: flex; flex-direction: column; gap: .5rem; }
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.breakdown-key { color: var(--gray-600); }
+.breakdown-val { font-weight: 600; color: var(--black); }
+
+/* DASHBOARD MOCKUP */
+#dashboard {
+  background: var(--black);
+  padding: 100px 0;
+}
+
+#dashboard .eyebrow { color: var(--accent-mid); }
+#dashboard h2 { color: var(--white); }
+#dashboard .section-lead { color: rgba(255,255,255,.5); }
+
+.db-window {
+  background: #141414;
+  border: 1px solid #2A2A2A;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 3rem;
+}
+
+.db-titlebar {
+  background: #1A1A1A;
+  border-bottom: 1px solid #2A2A2A;
+  padding: .875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-dot { width: 10px; height: 10px; border-radius: 50%; }
+.db-dot-r { background: #FF5F56; }
+.db-dot-y { background: #FEBC2E; }
+.db-dot-g { background: #28C840; }
+
+.db-title {
+  font-size: 12px;
+  color: rgba(255,255,255,.35);
+  margin-left: .5rem;
+}
+
+.db-body { padding: 1.5rem; }
+
+.db-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.db-product-pill {
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(29,158,117,.15);
+  color: #1D9E75;
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+.db-period {
+  font-size: 12px;
+  color: rgba(255,255,255,.3);
+}
+
+.db-cols {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0 1rem;
+  padding: .5rem 0;
+  border-bottom: 1px solid #2A2A2A;
+  margin-bottom: .5rem;
+}
+
+.db-col-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: rgba(255,255,255,.25);
+}
+
+.db-col-header.right { text-align: right; }
+
+.creator-row-db {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0 1rem;
+  padding: .875rem 0;
+  border-bottom: 1px solid #1E1E1E;
+  align-items: center;
+}
+
+.creator-row-db:last-child { border-bottom: none; }
+
+.cr-identity { display: flex; align-items: center; gap: 10px; }
+
+.cr-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cr-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.9); }
+.cr-sub  { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 1px; }
+
+.cr-vendas {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,.7);
+  text-align: right;
+}
+
+.cr-reembolso {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  min-width: 40px;
+}
+
+.cr-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.cr-a { background: #0F2E24; color: #1D9E75; }
+.cr-b { background: #1A2A3A; color: #378ADD; }
+.cr-c { background: #2E2010; color: #BA7517; }
+.cr-d { background: #2E1010; color: #E24B4A; }
+
+.db-insight {
+  background: rgba(29,158,117,.08);
+  border: 1px solid rgba(29,158,117,.2);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.6;
+}
+
+.db-insight strong { color: #1D9E75; font-weight: 600; }
+
+/* ACTIONS SECTION */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.action-card {
+  background: var(--white);
+  padding: 1.75rem;
+}
+
+.action-score-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+
+.action-card h3 { font-size: 15px; margin-bottom: .5rem; }
+.action-card p  { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+
+/* IMPACT */
+.impact-list { display: flex; flex-direction: column; gap: 0; }
+
+.impact-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--gray-100);
+  align-items: start;
+}
+
+.impact-item:last-child { border-bottom: none; }
+
+.impact-who {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  padding-top: 3px;
+}
+
+.impact-text {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+.impact-text strong { color: var(--black); font-weight: 600; }
+
+@media(max-width:600px){
+  .impact-item { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* ARCH */
+.arch-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+@media(max-width:680px){ .arch-steps { grid-template-columns: 1fr 1fr; } }
+
+.arch-step {
+  background: var(--white);
+  padding: 1.75rem;
+}
+
+.arch-step-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gray-400);
+  margin-bottom: .75rem;
+}
+
+.arch-step-tag.new-tag { color: var(--accent); }
+
+.arch-step h3 { font-size: 15px; margin-bottom: .375rem; }
+.arch-step p  { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2rem;
+}
+
+.tech-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 100px;
+  color: var(--gray-600);
+}
+
+/* SOURCES */
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.source-card {
+  background: var(--white);
+  padding: 1.5rem;
+}
+
+.source-card h3 {
+  font-size: 14px;
+  margin-bottom: .5rem;
+}
+
+.source-card p {
+  font-size: 12px;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+/* ETHICS */
+.ethics-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+
+.ethics-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+}
+
+.ethics-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.ethics-text { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+.ethics-text strong { color: var(--black); font-weight: 600; }
+
+/* ABOUT */
+#sobre {
+  background: var(--gray-50);
+  padding: 80px 0;
+}
+
+.about-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.about-name {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: .375rem;
+}
+
+.about-role {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 1.25rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent-light);
+  padding: 8px 16px;
+  border-radius: 100px;
+  transition: background .2s;
+}
+
+.about-link:hover { background: var(--accent-light); }
+
+.about-link svg { width: 14px; height: 14px; }
+
+.about-right {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  min-width: 280px;
+}
+
+.about-context-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--gray-400);
+  margin-bottom: .75rem;
+}
+
+.about-context-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-600);
+  margin-bottom: .5rem;
+}
+
+.about-context-item:last-child { margin-bottom: 0; }
+.about-context-item::before { content: '→'; color: var(--accent); font-weight: 600; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--gray-100);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+
+.footer-brand span { color: var(--accent); }
+
+.footer-note {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Retention<span>Pulse</span></div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#simulator">Simulador</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Projeto de Inovação · YouShop 2026</div>
+  <h1>A venda<br>aprovada<br>que <span class="accent">some.</span></h1>
+  <p class="hero-lead">A aprovação do gateway é só metade da história. O RetentionPulse usa IA para identificar vendas com risco de reembolso e agir antes que a margem desapareça.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <strong>IA generativa</strong> aplicada ao pós-compra
+    </div>
+    <div class="hero-meta-item">·</div>
+    <div class="hero-meta-item">
+      Creator + gateway + reembolso <strong>na mesma visão</strong>
+    </div>
+    <div class="hero-meta-item">·</div>
+    <div class="hero-meta-item">
+      Hipóteses validadas com <strong>dados internos</strong>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-cell">
+    <div class="stat-num accent">20–30%</div>
+    <div class="stat-label">é a faixa de devolução que o e-commerce pode atingir, dependendo da categoria e operação.</div>
+    <span class="stat-source">Shopify Brasil / E-Commerce Brasil</span>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">30–50%</div>
+    <div class="stat-label">é a taxa de retorno observada em modelos de live commerce.</div>
+    <span class="stat-source">Frontiers in Communication, 2025</span>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">82%</div>
+    <div class="stat-label">dos líderes de marketing relatam dificuldade para medir impacto real de influência.</div>
+    <span class="stat-source">Mundo do Marketing, 2025</span>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">64%</div>
+    <div class="stat-label">dos compradores por impulso se arrependem da compra — e o arrependimento acontece nas primeiras horas.</div>
+    <span class="stat-source">YNAB Survey, 2023 · SimplicityDX Research, 2023</span>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="eyebrow reveal">Diagnóstico · a dor invisível</div>
+  <h2 class="reveal">A aprovação não garante retenção</h2>
+  <p class="section-lead reveal">No social commerce, a venda nasce de influência, urgência e confiança. Isso pode acelerar a conversão — mas também aumentar arrependimento, dúvida e reembolso depois do checkout.</p>
+
+  <div class="pain-grid reveal">
+    <div class="pain-card">
+      <div class="pain-number">01</div>
+      <h3>Comissão paga, produto devolvido</h3>
+      <p>O creator recebe a comissão quando a venda é aprovada. O reembolso chega semanas depois. O produtor absorve o prejuízo duplo — e o padrão permanece invisível. O social commerce via influenciadores tem taxa de devolução 2 a 3x maior que o e-commerce tradicional. <em style="font-size:11px;color:var(--gray-400)">(ScienceDirect, 2024)</em></p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-number">02</div>
+      <h3>Creator A vs Creator B — mesmo produto, taxas completamente diferentes</h3>
+      <p>Dois creators promovendo o mesmo produto podem ter taxas de reembolso radicalmente distintas dependendo do alinhamento com sua audiência.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-number">03</div>
+      <h3>O dado chega tarde</h3>
+      <p>Quando o reembolso aparece, a campanha já rodou, o budget já foi gasto e o algoritmo já aprendeu com uma conversão ruim.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-number">04</div>
+      <h3>A janela de arrependimento desperdiçada</h3>
+      <p>64% dos compradores por impulso se arrependem logo após a compra. O arrependimento é imediato. Uma ação nesse período pode inverter a decisão — mas sem um sistema automatizado, essa janela passa em branco. <em style="font-size:11px;color:var(--gray-400)">(ScienceDirect, 2024)</em></p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="eyebrow reveal">A solução</div>
+  <h2 class="reveal">Um score de risco<br>pós-aprovação</h2>
+  <p class="section-lead reveal">Um modelo de classificação treinado no histórico da própria YouShop. Sem API externa, sem dados de terceiros — tudo já existe na plataforma. O RetentionPulse propõe uma camada de inteligência sobre dados já existentes. O Brasil tem 7 milhões de criadores monetizando conteúdo e um mercado de afiliados que movimentou R$ 12 bilhões em 2023. A qualidade desse tráfego precisa ser medida.</p>
+
+  <table class="feature-table reveal">
+    <tbody>
+      <tr>
+        <td class="feature-name">Histórico do creator</td>
+        <td class="feature-desc">	Taxa de reembolso agregada por creator nos últimos 30 dias, segmentada por produto e nicho. É o sinal mais forte do modelo.</td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-high">peso alto</span></td>
+      </tr>
+      <tr>
+        <td class="feature-name">Fit creator × produto</td>
+        <td class="feature-desc">Quanto menor o alinhamento entre audiência e produto, maior o risco de venda impulsiva, expectativa errada e arrependimento.</td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-high">peso alto</span></td>
+      </tr>
+      <tr>
+        <td class="feature-name">Perfil do comprador</td>
+        <td class="feature-desc">Comprador recorrente tende a indicar mais confiança. Primeira compra via canal social pode exigir ativação pós-compra mais cuidadosa.</td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-mid">peso médio</span></td>
+      </tr>
+      <tr>
+        <td class="feature-name">Horário da compra</td>
+        <td class="feature-desc">	39% dos compradores online admitem comprar por impulso à noite por estarem cansados. Compras tardias por clientes novos são um sinal de baixo comprometimento. <em style="font-size:11px;color:var(--gray-400)">(Whistl Research)</em></td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-mid">peso médio</span></td>
+      </tr>
+      <tr>
+        <td class="feature-name">Velocidade de conversão</td>
+        <td class="feature-desc">Conversões rápidas demais podem indicar baixa reflexão. O modelo trataria isso como hipótese a validar com dados internos.</td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-low">hipótese</span></td>
+      </tr>
+      <tr>
+        <td class="feature-name">Método de pagamento</td>
+        <td class="feature-desc">	Pix tem menor chargeback mas maior arrependimento imediato. Parcelamento em 12x indica comprometimento financeiro — menor risco de desistência.</td>
+        <td style="padding: 1.25rem 0; padding-left:1rem"><span class="weight-tag w-low">hipótese</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="section-divider">
+
+<!-- SIMULATOR -->
+<section id="simulator" class="full">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Simulador interativo</div>
+    <h2 class="reveal">Veja o risco<br>calculado em tempo real</h2>
+    <p class="section-lead reveal">Altere as variáveis abaixo e observe como o modelo pontua uma transação hipotética no momento da aprovação do gateway.</p>
+
+    <div class="sim-grid reveal">
+      <div class="sim-controls">
+        <div class="sim-field">
+          <label>Histórico do creator</label>
+          <select id="sel-creator" onchange="calcScore()">
+            <option value="3">Baixo reembolso histórico</option>
+            <option value="12" selected>Reembolso histórico moderado</option>
+            <option value="24">Alto reembolso histórico</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Fit creator × produto</label>
+          <select id="sel-fit" onchange="calcScore()">
+            <option value="5">Nicho alinhado — fitness → suplemento</option>
+            <option value="20" selected>Nicho adjacente — finanças → bem-estar</option>
+            <option value="40">Nicho desalinhado — games → cosmético</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Perfil do comprador</label>
+          <select id="sel-buyer" onchange="calcScore()">
+            <option value="2">Comprador recorrente</option>
+            <option value="15" selected>Primeira compra</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Horário da compra</label>
+          <select id="sel-time" onchange="calcScore()">
+            <option value="0">Horário comercial — 9h às 20h</option>
+            <option value="10" selected>Noite — 20h às 23h</option>
+            <option value="20">Madrugada — 23h às 03h</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Velocidade de conversão</label>
+          <select id="sel-speed" onchange="calcScore()">
+            <option value="0">Decisão mais longa</option>
+            <option value="8" selected>Decisão moderada</option>
+            <option value="15">Conversão muito rápida</option>
+          </select>
+        </div>
+        <div class="sim-field">
+          <label>Método de pagamento</label>
+          <select id="sel-payment" onchange="calcScore()">
+            <option value="0">Parcelado</option>
+            <option value="5" selected>Cartão à vista</option>
+            <option value="10">Pix</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="score-label-top">Score de risco de reembolso</div>
+        <div class="score-value" id="score-num">57</div>
+        <div class="score-bar-bg">
+          <div class="score-bar-fg" id="score-bar" style="width:57%; background:#BA7517;"></div>
+        </div>
+        <div class="score-verdict" id="score-verdict">Risco médio</div>
+        <div class="score-action" id="score-action">Email de boas-vindas personalizado enviado após a compra, com linguagem adaptada ao nicho do produto e ao contexto do creator.</div>
+        <hr class="score-divider">
+        <div class="score-breakdown" id="breakdown"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- O QUE A IA FAZ -->
+<section>
+  <div class="eyebrow reveal">Ação por nível de risco</div>
+  <h2 class="reveal">O que acontece<br> com cada score</h2>
+  <p class="section-lead reveal">A IA generativa não só pontua — ela age. Cada faixa de risco dispara uma resposta diferente, proporcional à urgência.</p>
+
+  <div class="actions-grid reveal">
+    <div class="action-card">
+      <span class="action-score-pill" style="background:var(--accent-light);color:var(--accent)">0 – 30</span>
+      <h3>Silêncio</h3>
+      <p>Nenhuma ação. O modelo sabe quando não interferir e evita poluir a experiência do cliente.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-score-pill" style="background:var(--warn-light);color:var(--warn)">31 – 65</span>
+      <h3>Email de ativação</h3>
+      <p>IA generativa cria um email de boas-vindas no tom do nicho, reforçando valor, uso e expectativa correta.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-score-pill" style="background:var(--info-light);color:var(--info)">66 – 80</span>
+      <h3>Sequência de 7 dias</h3>
+      <p>D+1 com passo a passo de uso, D+3 com prova social, D+6 com bônus antecipado. Tudo gerado e personalizado por IA para o produto e o perfil do comprador.</p>
+    </div>
+    <div class="action-card">
+      <span class="action-score-pill" style="background:var(--danger-light);color:var(--danger)">81 – 100</span>
+      <h3>Alerta ao produtor</h3>
+      <p>Notificação em tempo real para o produtor. Janela de intervenção manual aberta. A perda ainda pode ser evitada com um contato direto.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="full">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Mockup · visão do produtor</div>
+    <h2 class="reveal">Qualidade de tráfego<br>por creator</h2>
+    <p class="section-lead reveal">O produtor deixa de olhar só volume de vendas e passa a enxergar qualidade: reembolso, retenção e sinais de desalinhamento por creator.</p>
+
+    <div class="db-window reveal">
+      <div class="db-titlebar">
+        <div class="db-dot db-dot-r"></div>
+        <div class="db-dot db-dot-y"></div>
+        <div class="db-dot db-dot-g"></div>
+        <span class="db-title">RetentionPulse · painel do produtor</span>
+      </div>
+      <div class="db-body">
+        <div class="db-header-row">
+          <span class="db-product-pill">Suplemento Thermo Plus</span>
+          <span class="db-period">Últimos 30 dias · dados simulados</span>
+        </div>
+        <div class="db-cols">
+          <div class="db-col-header">Creator</div>
+          <div class="db-col-header right">Vendas</div>
+          <div class="db-col-header right">Reembolso</div>
+          <div class="db-col-header right">Qualidade</div>
+        </div>
+        <div class="creator-row-db">
+          <div class="cr-identity">
+            <div class="cr-avatar cr-a">MA</div>
+            <div>
+              <div class="cr-name">@mari.ativa</div>
+              <div class="cr-sub">fitness · 127k seguidores</div>
+            </div>
+          </div>
+          <div class="cr-vendas">47</div>
+          <div class="cr-reembolso" style="color:#1D9E75">2%</div>
+          <div class="cr-badge cr-a">alta</div>
+        </div>
+        <div class="creator-row-db">
+          <div class="cr-identity">
+            <div class="cr-avatar cr-b">RC</div>
+            <div>
+              <div class="cr-name">@rafa.coach</div>
+              <div class="cr-sub">personal trainer · 89k seguidores</div>
+            </div>
+          </div>
+          <div class="cr-vendas">61</div>
+          <div class="cr-reembolso" style="color:#378ADD">8%</div>
+          <div class="cr-badge cr-b">boa</div>
+        </div>
+        <div class="creator-row-db">
+          <div class="cr-identity">
+            <div class="cr-avatar cr-c">LF</div>
+            <div>
+              <div class="cr-name">@lu.financas</div>
+              <div class="cr-sub">finanças pessoais · 210k seguidores</div>
+            </div>
+          </div>
+          <div class="cr-vendas">38</div>
+          <div class="cr-reembolso" style="color:#BA7517">31%</div>
+          <div class="cr-badge cr-c">média</div>
+        </div>
+        <div class="creator-row-db">
+          <div class="cr-identity">
+            <div class="cr-avatar cr-d">GG</div>
+            <div>
+              <div class="cr-name">@gamer.gabriel</div>
+              <div class="cr-sub">games e tech · 340k seguidores</div>
+            </div>
+          </div>
+          <div class="cr-vendas">29</div>
+          <div class="cr-reembolso" style="color:#E24B4A">58%</div>
+          <div class="cr-badge cr-d">baixa</div>
+        </div>
+        <div class="db-insight">
+          <strong>Insight da IA:</strong> @gamer.gabriel gera volume, mas 58% de reembolso sugere desalinhamento entre audiência e produto.  Sugestão de redirecionar budget de comissão para @mari.ativa: entrega tráfego 29x mais qualificado por real investido.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ARQUITETURA -->
+<section>
+  <div class="eyebrow reveal">Arquitetura técnica</div>
+  <h2 class="reveal">Como se encaixa<br>no que já existe</h2>
+  <p class="section-lead reveal">O RetentionPulse não substitui nenhuma peça da YouShop. É uma camada nova que se conecta via webhook na aprovação do gateway — sem adicionar latência ao checkout.</p>
+
+  <div class="arch-steps reveal">
+    <div class="arch-step">
+      <div class="arch-step-tag">dados existentes</div>
+      <h3>Gateway YouShop</h3>
+      <p>Aprovação, método de pagamento, horário, valor e status financeiro.</p>
+    </div>
+    <div class="arch-step">
+      <div class="arch-step-tag">dados existentes</div>
+      <h3>Plataforma de creators</h3>
+      <p>Creator ID, produto promovido, canal, vendas e histórico por campanha.</p>
+    </div>
+    <div class="arch-step">
+      <div class="arch-step-tag new-tag">camada nova</div>
+      <h3>RetentionPulse</h3>
+      <p>Cruza sinais, estima risco de reembolso e dispara a ação correta.</p>
+    </div>
+    <div class="arch-step">
+      <div class="arch-step-tag">saída</div>
+      <h3>Email · alerta · insight</h3>
+      <p>Comunicação pós-compra e recomendação para produtor, geradas por IA.</p>
+    </div>
+  </div>
+
+  <div class="tech-tags reveal">
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">XGBoost</span>
+    <span class="tech-tag">Modelo de classificação</span>
+    <span class="tech-tag">Webhook pós-aprovação</span>
+    <span class="tech-tag">LLM para mensagens</span>
+    <span class="tech-tag">Dados internos YouShop</span>
+    <span class="tech-tag">Validação por histórico real</span>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- IMPACTO -->
+<section>
+  <div class="eyebrow reveal">Impacto esperado</div>
+  <h2 class="reveal">O que muda para<br>cada parte do ecossistema</h2>
+
+  <div class="impact-list reveal">
+    <div class="impact-item">
+      <div class="impact-who">Produtor</div>
+      <div class="impact-text">Visibilidade real do ROI por creator — não só volume de vendas, mas <strong>qualidade do tráfego</strong>. A meta é reduzir reembolsos evitáveis com ação pós-compra no momento certo.</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-who">Creator</div>
+      <div class="impact-text">Creators de qualidade passam a ser <strong>reconhecidos pela retenção</strong>, não apenas pela quantidade de vendas. O sistema incentiva fit real entre audiência e produto.</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-who">YouShop</div>
+      <div class="impact-text">A plataforma ganha uma camada de inteligência que conecta creator, pagamento e reembolso. Isso fortalece o posicionamento da YouShop como infraestrutura de performance, não só checkout.</div>
+    </div>
+    <div class="impact-item">
+      <div class="impact-who">Cliente final</div>
+      <div class="impact-text">Recebe comunicação mais clara, rápida e contextualizada após a compra. Menos dúvida, menos fricção e mais chance de perceber valor no produto adquirido.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FONTES -->
+<section>
+  <div class="eyebrow reveal">Base de mercado</div>
+  <h2 class="reveal">Dados reais,<br>hipóteses testáveis</h2>
+  <p class="section-lead reveal">A proposta separa evidência de mercado e hipóteses do modelo. Os pesos do score seriam calibrados com dados reais da operação da YouShop.</p>
+
+  <div class="sources-grid reveal">
+    <div class="source-card">
+      <h3>Devoluções no e-commerce</h3>
+      <p>Shopify Brasil e E-Commerce Brasil apontam faixas relevantes de devolução em compras online, variando por categoria e operação.</p>
+    </div>
+    <div class="source-card">
+      <h3>Live commerce</h3>
+      <p>Pesquisa da Frontiers in Communication indica taxas de retorno entre 30% e 50% em modelos de venda ao vivo.</p>
+    </div>
+    <div class="source-card">
+      <h3>Marketing de influência</h3>
+      <p>Mundo do Marketing aponta dificuldade de mensurar o impacto real de campanhas com creators.</p>
+    </div>
+    <div class="source-card">
+      <h3>Direito de arrependimento</h3>
+      <p>No Brasil, compras online estão sujeitas ao prazo legal de arrependimento de sete dias.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ÉTICA -->
+<section>
+  <div class="eyebrow reveal">Limitações e ética</div>
+  <h2 class="reveal">Uso responsável<br>da IA</h2>
+
+  <div class="ethics-list reveal">
+    <div class="ethics-item">
+      <div class="ethics-icon">🔒</div>
+      <div class="ethics-text"><strong>Score nunca é público.</strong> O índice de qualidade por creator é visível apenas para a operação autorizada — nunca como ranking público ou exposição individual.</div>
+    </div>
+    <div class="ethics-item">
+      <div class="ethics-icon">🔄</div>
+      <div class="ethics-text"><strong>Sem punição permanente.</strong> O modelo recalcula o score com base em comportamento recente. O objetivo é melhorar campanha, não rotular pessoas.</div>
+    </div>
+    <div class="ethics-item">
+      <div class="ethics-icon">👁</div>
+      <div class="ethics-text"><strong>Transparência para o creator.</strong> No painel próprio, cada creator enxerga sua taxa de reembolso agregada e recebe dicas acionáveis de como melhorá-la — sem exposição do score bruto ou comparação com outros.</div>
+    </div>
+    <div class="ethics-item">
+      <div class="ethics-icon">✉</div>
+      <div class="ethics-text"><strong>Comunicações identificadas.</strong> Emails gerados por IA devem ser revisáveis, rastreáveis e identificados como automação da plataforma.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SOBRE -->
+<section id="sobre" class="full">
+  <div class="section-inner">
+    <div class="about-card reveal">
+      <div class="about-left">
+        <div class="eyebrow" style="margin-bottom:.75rem">Desenvolvido por</div>
+        <div class="about-name">Mariana Machado<br>Brombilla</div>
+        <div class="about-role">Candidata · Estágio em Desenvolvimento Full-Stack · YouShop 2026</div>
+        <a href="https://www.linkedin.com/in/mariana-machado-brombilla" target="_blank" class="about-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/mariana-machado-brombilla
+        </a>
+      </div>
+      <div class="about-right">
+        <div class="about-context-label">Contexto do projeto</div>
+        <div class="about-context-item">Programa de Estágio YouShop 2026</div>
+        <div class="about-context-item">Vaga: Estágio em Desenvolvimento Full-Stack</div>
+        <div class="about-context-item">Etapa: Projeto de Inovação com IA</div>
+        <div class="about-context-item">Foco: Perdas invisíveis pós-aprovação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Retention<span>Pulse</span></div>
+  <div class="footer-note">Projeto de Inovação · Mariana Machado Brombilla · YouShop 2026</div>
+</footer>
+
+<script>
+function calcScore() {
+  var c = parseInt(document.getElementById('sel-creator').value);
+  var f = parseInt(document.getElementById('sel-fit').value);
+  var b = parseInt(document.getElementById('sel-buyer').value);
+  var t = parseInt(document.getElementById('sel-time').value);
+  var s = parseInt(document.getElementById('sel-speed').value);
+  var p = parseInt(document.getElementById('sel-payment').value);
+  var raw = Math.round(c * 1.8 + f * 1.2 + b + t + s + p);
+  var score = Math.min(100, Math.max(0, raw));
+
+  var numEl   = document.getElementById('score-num');
+  var barEl   = document.getElementById('score-bar');
+  var verdEl  = document.getElementById('score-verdict');
+  var actEl   = document.getElementById('score-action');
+  var brkEl   = document.getElementById('breakdown');
+
+  numEl.textContent = score;
+  barEl.style.width = score + '%';
+
+  var color, verdict, action;
+  if (score <= 30) {
+    color   = '#1D9E75';
+    verdict = 'Risco baixo — nenhuma ação necessária';
+    action  = 'Perfil consistente com baixo risco. O modelo opta pelo silêncio para não criar ruído na experiência do cliente.';
+  } else if (score <= 65) {
+    color   = '#BA7517';
+    verdict = 'Risco médio — email de ativação';
+    action  = 'IA generativa cria um email de boas-vindas com expectativa clara, valor do produto e orientação inicial de uso.';
+  } else if (score <= 80) {
+    color   = '#378ADD';
+    verdict = 'Risco alto — sequência pós-compra';
+    action  = 'Mensagens curtas nos primeiros dias reforçam uso, prova social e próximos passos para reduzir dúvida e arrependimento.';
+  } else {
+    color   = '#E24B4A';
+    verdict = 'Risco crítico — alerta ao produtor';
+    action  = 'A operação recebe um alerta para intervenção manual, revisão de campanha ou contato direto com o cliente.';
+  }
+
+  numEl.style.color = color;
+  barEl.style.background = color;
+  verdEl.textContent = verdict;
+  actEl.textContent  = action;
+
+  var factors = [
+    { key: 'Histórico do creator', val: Math.round(c * 1.8) },
+    { key: 'Fit creator × produto', val: Math.round(f * 1.2) },
+    { key: 'Perfil do comprador',  val: b },
+    { key: 'Horário da compra',    val: t },
+    { key: 'Velocidade de conv.',  val: s },
+    { key: 'Método de pagamento',  val: p }
+  ];
+
+  brkEl.innerHTML = factors.map(function(f) {
+    return '<div class="breakdown-row">'
+      + '<span class="breakdown-key">' + f.key + '</span>'
+      + '<span class="breakdown-val">+' + f.val + '</span>'
+      + '</div>';
+  }).join('');
+}
+
+calcScore();
+
+var reveals = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
